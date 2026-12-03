@@ -1,54 +1,57 @@
 
+/* =========================================
+   LEDLAMP — NAVEGAÇÃO RESPONSIVA
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
-    const menuButton = document.querySelector(
-        ".site-header__menu-toggle"
-    );
+    const menuToggle = document.querySelector("#site-menu-toggle");
+    const headerContent = document.querySelector("#site-header-content");
 
-    const navigation = document.querySelector(
-        ".site-header__navigation"
-    );
-
-    if (!menuButton || !navigation) {
+    if (!menuToggle || !headerContent) {
         return;
     }
 
-    function closeMenu() {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute(
-            "aria-label",
-            "Abrir menu de navegação"
-        );
+    function openMenu() {
+        headerContent.classList.add("is-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Fechar menu");
+    }
 
-        navigation.classList.remove("is-open");
+    function closeMenu() {
+        headerContent.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
     }
 
     function toggleMenu() {
-        const isExpanded =
-            menuButton.getAttribute("aria-expanded") === "true";
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
 
-        menuButton.setAttribute(
-            "aria-expanded",
-            String(!isExpanded)
-        );
-
-        menuButton.setAttribute(
-            "aria-label",
-            isExpanded
-                ? "Abrir menu de navegação"
-                : "Fechar menu de navegação"
-        );
-
-        navigation.classList.toggle("is-open");
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     }
 
-    menuButton.addEventListener("click", toggleMenu);
+    // Abre e fecha pelo botão
+    menuToggle.addEventListener("click", toggleMenu);
 
-    navigation.querySelectorAll("a").forEach((link) => {
+    // Fecha ao selecionar um link
+    headerContent.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", closeMenu);
     });
 
+    // Fecha ao pressionar Escape
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
+            closeMenu();
+            menuToggle.focus();
+        }
+    });
+
+    // Fecha o menu ao voltar para a versão desktop
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) {
             closeMenu();
         }
     });

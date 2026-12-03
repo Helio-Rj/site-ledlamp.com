@@ -1,7 +1,103 @@
-<footer>
 
-    <p>
-        &copy; 2026 SITE. Todos os direitos reservados.
-    </p>
+{% load static %}
+
+<footer class="site-footer">
+
+    <div class="site-footer__container">
+
+        <!-- Identidade da empresa -->
+        <div class="site-footer__brand">
+
+            <a
+                href="{% url 'home' %}"
+                class="site-footer__logo"
+                aria-label="LEDLAMP Colchões - Página inicial"
+            >
+                LEDLAMP
+                <span>COLCHÕES</span>
+            </a>
+
+            <p>
+                Tecnologia e informação para uma experiência
+                melhor de sono.
+            </p>
+
+        </div>
+
+        <!-- Institucional -->
+        <nav
+            class="site-footer__column"
+            aria-label="Institucional"
+        >
+            <h2>Institucional</h2>
+
+            <ul>
+                <li>
+                    <a href="{% url 'about' %}">Empresa</a>
+                </li>
+                <li>
+                    <a href="{% url 'content' %}">Conteúdo</a>
+                </li>
+                <li>
+                    <a href="{% url 'technology' %}">Tecnologias</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Navegação -->
+        <nav
+            class="site-footer__column"
+            aria-label="Navegação"
+        >
+            <h2>Navegação</h2>
+
+            <ul>
+                <li>
+                    <a href="{% url 'products' %}">Produtos</a>
+                </li>
+                <li>
+                    <a href="{% url 'professionals' %}">
+                        Para profissionais
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'contact' %}">Contato</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Relacionamento -->
+        <div class="site-footer__column">
+
+            <h2>Relacionamento</h2>
+
+            <p>
+                Entre em contato com nossa equipe.
+            </p>
+
+            <a
+                class="site-footer__contact-link"
+                href="{% url 'contact' %}"
+            >
+                Fale conosco
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Faixa inferior -->
+    <div class="site-footer__bottom">
+
+        <p>
+            &copy; {% now "Y" %} LEDLAMP Colchões.
+            Todos os direitos reservados.
+        </p>
+
+        <a href="{% url 'home' %}">
+            Voltar ao início
+        </a>
+
+    </div>
 
 </footer>

@@ -1,34 +1,49 @@
-{% extends "base/base.html" %}
 
+{% extends "base/base.html" %}
+{% load static %}
 
 {% block title %}
 LEDLAMP | Tecnologia para o seu sono
 {% endblock %}
 
-
 {% block description %}
 Descubra tecnologias desenvolvidas para transformar sua experiência de sono.
 {% endblock %}
 
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/home.css' %}"
+>
+{% endblock %}
 
 {% block content %}
 
-<section aria-labelledby="hero-title">
+<section class="home-hero" aria-labelledby="hero-title">
 
-    <p>TECNOLOGIA DO SONO</p>
+    <div class="home-hero__content">
 
-    <h1 id="hero-title">
-        O conforto começa por dentro.
-    </h1>
+        <p class="home-hero__eyebrow">
+            Tecnologia do sono
+        </p>
 
-    <p>
-        Conheça uma nova maneira de descobrir o que existe
-        por trás de um colchão.
-    </p>
+        <h1 id="hero-title">
+            O conforto começa por dentro.
+        </h1>
 
-    <a href="#">
-        Conheça nossos produtos
-    </a>
+        <p class="home-hero__description">
+            Conheça uma nova maneira de descobrir o que existe
+            por trás de um colchão.
+        </p>
+
+        <a
+            class="home-hero__button"
+            href="{% url 'products' %}"
+        >
+            Conheça nossos produtos
+        </a>
+
+    </div>
 
 </section>
 
@@ -47,7 +62,7 @@ Descubra tecnologias desenvolvidas para transformar sua experiência de sono.
         uma experiência de sono melhor.
     </p>
 
-    <a href="#">
+    <a href="{% url 'technology' %}">
         Explorar tecnologias
     </a>
 
@@ -67,7 +82,7 @@ Descubra tecnologias desenvolvidas para transformar sua experiência de sono.
         adequada às suas necessidades.
     </p>
 
-    <a href="#">
+    <a href="{% url 'products' %}">
         Ver produtos
     </a>
 
@@ -83,10 +98,10 @@ Descubra tecnologias desenvolvidas para transformar sua experiência de sono.
     </h2>
 
     <p>
-        Conheça nossa linha comercial e fale com nossa equipe.
+        Conheça a nossa linha comercial e fale com nossa equipe.
     </p>
 
-    <a href="#">
+    <a href="{% url 'professionals' %}">
         Área profissional
     </a>
 

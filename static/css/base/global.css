@@ -1,0 +1,86 @@
+
+/* =========================================
+   LEDLAMP — ESTILOS GLOBAIS
+========================================= */
+
+:root {
+    /* Identidade visual */
+    --color-primary: #0878bd;
+    --color-primary-dark: #075985;
+    --color-primary-light: #38bdf8;
+
+    --color-background: #ffffff;
+    --color-surface: #f4f7fa;
+    --color-text: #17212b;
+    --color-text-muted: #64748b;
+
+    --color-border: #e2e8f0;
+
+    /* Tipografia */
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    /* Layout */
+    --container-width: 1440px;
+}
+
+/* RESET BÁSICO */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* ELEMENTOS GERAIS */
+
+img,
+picture,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 3px;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+#main-content {
+    width: 100%;
+    min-height: 60vh;
+}
