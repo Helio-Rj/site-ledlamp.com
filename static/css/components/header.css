@@ -23,25 +23,21 @@
     gap: 32px;
 }
 
-/* IDENTIDADE */
+/* IDENTIDADE VISUAL */
 
 .site-header__brand {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     flex-shrink: 0;
-
-    color: #ffffff;
     text-decoration: none;
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: 2px;
 }
 
-.site-header__brand span {
-    margin-top: 3px;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 5px;
+.site-header__brand-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 /* NAVEGAÇÃO */
