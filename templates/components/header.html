@@ -1,17 +1,26 @@
+
+{% load static %}
+
 <header class="site-header">
     <div class="site-header__container">
 
-        <!-- Identidade da empresa -->
+        <!-- Identidade visual da LEDLAMP -->
         <a
             class="site-header__brand"
             href="{% url 'home' %}"
             aria-label="LEDLAMP Colchões — página inicial"
         >
-            LEDLAMP
-            <span>COLCHÕES</span>
+            <img
+                class="site-header__brand-logo"
+                src="{% static 'images/ledlamp-logo-horizontal.png' %}"
+                alt="LEDLAMP Colchões"
+                width="2172"
+                height="724"
+                decoding="async"
+            >
         </a>
 
-        <!-- Botão do menu para dispositivos móveis -->
+        <!-- Botão do menu -->
         <button
             class="site-header__menu-toggle"
             type="button"
@@ -33,39 +42,27 @@
             <ul class="site-header__links">
 
                 <li>
-                    <a href="{% url 'products' %}">
-                        Produtos
-                    </a>
+                    <a href="{% url 'products' %}">Produtos</a>
                 </li>
 
                 <li>
-                    <a href="{% url 'technology' %}">
-                        Tecnologias
-                    </a>
+                    <a href="{% url 'technology' %}">Tecnologias</a>
                 </li>
 
                 <li>
-                    <a href="{% url 'content' %}">
-                        Conteúdo
-                    </a>
+                    <a href="{% url 'content' %}">Conteúdo</a>
                 </li>
 
                 <li>
-                    <a href="{% url 'about' %}">
-                        Empresa
-                    </a>
+                    <a href="{% url 'about' %}">Empresa</a>
                 </li>
 
                 <li>
-                    <a href="{% url 'professionals' %}">
-                        Para profissionais
-                    </a>
+                    <a href="{% url 'professionals' %}">Para profissionais</a>
                 </li>
 
                 <li>
-                    <a href="{% url 'contact' %}">
-                        Contato
-                    </a>
+                    <a href="{% url 'contact' %}">Contato</a>
                 </li>
 
             </ul>
@@ -92,9 +89,7 @@
                 placeholder="O que você procura?"
             >
 
-            <button type="submit">
-                Buscar
-            </button>
+            <button type="submit">Buscar</button>
         </form>
 
     </div>
